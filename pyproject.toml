@@ -1,0 +1,37 @@
+[project]
+name = "evohome-schedules"
+version = "1.0.0"
+description = "Home Assistant companion integration for Evohome weekly schedules"
+requires-python = ">=3.14.2"
+dependencies = [
+  "evohome-async==3.4.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest-homeassistant==2026.12.2",
+  "habluetooth==7.2.1",
+  "ruff",
+  "mypy",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-p no:respx"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+src = ["custom_components", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.14"
+ignore_missing_imports = true
+warn_unused_ignores = false
+check_untyped_defs = true

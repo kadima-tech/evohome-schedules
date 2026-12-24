@@ -1,0 +1,88 @@
+get_schedule:
+  target:
+    entity:
+      domain: sensor
+      integration: evohome_schedules
+  fields:
+    zone_id:
+      example: "1000001"
+      selector:
+        text:
+    zone_ids:
+      example: ["1000001"]
+      selector:
+        object:
+
+set_schedule:
+  target:
+    entity:
+      domain: sensor
+      integration: evohome_schedules
+  fields:
+    zone_id:
+      example: "1000001"
+      selector:
+        text:
+    zone_ids:
+      selector:
+        object:
+    schedule:
+      required: true
+      example: '{"dailySchedules":[{"dayOfWeek":"Monday","switchpoints":[{"timeOfDay":"06:30:00","heatSetpoint":21.0}]}]}'
+      selector:
+        object:
+
+apply_day_schedule:
+  target:
+    entity:
+      domain: sensor
+      integration: evohome_schedules
+  fields:
+    zone_id:
+      example: "1000001"
+      selector:
+        text:
+    zone_ids:
+      selector:
+        object:
+    days:
+      required: true
+      example: '["Monday","Tuesday"]'
+      selector:
+        object:
+    switchpoints:
+      required: true
+      example: '[{"timeOfDay":"06:30","heatSetpoint":21.0},{"timeOfDay":"22:30","heatSetpoint":15.0}]'
+      selector:
+        object:
+
+copy_zone_schedule:
+  fields:
+    source_zone_id:
+      required: true
+      example: "1000001"
+      selector:
+        text:
+    target_zone_ids:
+      required: true
+      example: '["1000002","1000003"]'
+      selector:
+        object:
+
+export_schedules:
+
+import_schedules:
+  fields:
+    schedules:
+      required: true
+      selector:
+        object:
+    match_by:
+      default: id
+      selector:
+        select:
+          options:
+            - id
+            - name
+
+refresh_schedules:

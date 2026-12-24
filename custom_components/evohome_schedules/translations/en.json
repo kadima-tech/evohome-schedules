@@ -1,0 +1,164 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Evohome Schedules",
+        "description": "Sign in with the same Honeywell/Resideo Total Connect Comfort (EU) account used by the built-in Evohome integration. This companion only reads and edits weekly schedules.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        },
+        "data_description": {
+          "username": "Total Connect Comfort account email.",
+          "password": "Total Connect Comfort account password."
+        }
+      },
+      "location": {
+        "title": "Choose location",
+        "description": "Select the Evohome location whose weekly schedules should be managed.",
+        "data": {
+          "location_id": "Location"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Evohome Schedules",
+        "description": "The password for {username} is no longer valid. Enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid email or password.",
+      "cannot_connect": "Unable to connect to Total Connect Comfort.",
+      "rate_limited": "Honeywell is rate-limiting logins. Wait at least 15 minutes and try again."
+    },
+    "abort": {
+      "already_configured": "This Evohome account is already configured.",
+      "reauth_successful": "Reauthentication successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Evohome Schedules options",
+        "data": {
+          "scan_interval": "Schedule poll interval"
+        },
+        "data_description": {
+          "scan_interval": "How often to refresh weekly schedules from the cloud. Writes always refresh immediately."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "zone_schedule": {
+        "name": "Schedule"
+      },
+      "schedule_hub": {
+        "name": "Schedules"
+      }
+    },
+    "button": {
+      "refresh_schedules": {
+        "name": "Refresh schedules"
+      },
+      "refresh_zone_schedule": {
+        "name": "Refresh schedule"
+      }
+    }
+  },
+  "services": {
+    "get_schedule": {
+      "name": "Get schedule",
+      "description": "Return one zone's weekly heating schedule.",
+      "fields": {
+        "zone_id": {
+          "name": "Zone ID",
+          "description": "Evohome zone ID, or the zone name."
+        },
+        "zone_ids": {
+          "name": "Zone IDs",
+          "description": "Not used by get_schedule; target a single zone."
+        }
+      }
+    },
+    "set_schedule": {
+      "name": "Set schedule",
+      "description": "Validate and replace a zone's full weekly schedule.",
+      "fields": {
+        "zone_id": {
+          "name": "Zone ID",
+          "description": "Evohome zone ID, or the zone name."
+        },
+        "zone_ids": {
+          "name": "Zone IDs",
+          "description": "Apply the same weekly schedule to several zones."
+        },
+        "schedule": {
+          "name": "Schedule",
+          "description": "Weekly schedule as dailySchedules or a list of days. camelCase and snake_case keys are accepted."
+        }
+      }
+    },
+    "apply_day_schedule": {
+      "name": "Apply day schedule",
+      "description": "GET the current schedule, replace switchpoints for the selected days, then PUT. Other days are left unchanged.",
+      "fields": {
+        "zone_id": {
+          "name": "Zone ID",
+          "description": "Evohome zone ID, or the zone name."
+        },
+        "zone_ids": {
+          "name": "Zone IDs",
+          "description": "Apply the day schedule to several zones."
+        },
+        "days": {
+          "name": "Days",
+          "description": "Day names (Monday) or indices (0=Monday)."
+        },
+        "switchpoints": {
+          "name": "Switchpoints",
+          "description": "Switchpoints for the selected days, for example [{\"timeOfDay\": \"06:30\", \"heatSetpoint\": 21}]."
+        }
+      }
+    },
+    "copy_zone_schedule": {
+      "name": "Copy zone schedule",
+      "description": "Copy one zone's weekly schedule to one or more other zones.",
+      "fields": {
+        "source_zone_id": {
+          "name": "Source zone",
+          "description": "Source zone ID or name."
+        },
+        "target_zone_ids": {
+          "name": "Target zones",
+          "description": "Target zone IDs or names."
+        }
+      }
+    },
+    "export_schedules": {
+      "name": "Export schedules",
+      "description": "Return every zone schedule as JSON for backup."
+    },
+    "import_schedules": {
+      "name": "Import schedules",
+      "description": "Restore previously exported schedules, matching by zone ID or name.",
+      "fields": {
+        "schedules": {
+          "name": "Schedules",
+          "description": "The schedules list returned by export_schedules."
+        },
+        "match_by": {
+          "name": "Match by",
+          "description": "Match imported schedules by id (default) or name."
+        }
+      }
+    },
+    "refresh_schedules": {
+      "name": "Refresh schedules",
+      "description": "Fetch every zone schedule from Total Connect Comfort immediately."
+    }
+  }
+}

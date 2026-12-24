@@ -1,0 +1,164 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Evohome-schema's",
+        "description": "Meld je aan met hetzelfde Honeywell/Resideo Total Connect Comfort (EU)-account als de ingebouwde Evohome-integratie. Deze aanvulling leest en wijzigt alleen weekschema's.",
+        "data": {
+          "username": "E-mail",
+          "password": "Wachtwoord"
+        },
+        "data_description": {
+          "username": "E-mailadres van het Total Connect Comfort-account.",
+          "password": "Wachtwoord van het Total Connect Comfort-account."
+        }
+      },
+      "location": {
+        "title": "Locatie kiezen",
+        "description": "Kies de Evohome-locatie waarvan de weekschema's beheerd moeten worden.",
+        "data": {
+          "location_id": "Locatie"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Evohome-schema's opnieuw aanmelden",
+        "description": "Het wachtwoord voor {username} is niet meer geldig. Vul het huidige wachtwoord in.",
+        "data": {
+          "password": "Wachtwoord"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ongeldig e-mailadres of wachtwoord.",
+      "cannot_connect": "Kan geen verbinding maken met Total Connect Comfort.",
+      "rate_limited": "Honeywell beperkt het aantal aanmeldingen. Wacht minstens 15 minuten en probeer het opnieuw."
+    },
+    "abort": {
+      "already_configured": "Dit Evohome-account is al geconfigureerd.",
+      "reauth_successful": "Opnieuw aanmelden is gelukt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opties voor Evohome-schema's",
+        "data": {
+          "scan_interval": "Interval voor schemasynchronisatie"
+        },
+        "data_description": {
+          "scan_interval": "Hoe vaak weekschema's uit de cloud worden opgehaald. Na een wijziging wordt altijd direct vernieuwd."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "zone_schedule": {
+        "name": "Schema"
+      },
+      "schedule_hub": {
+        "name": "Schema's"
+      }
+    },
+    "button": {
+      "refresh_schedules": {
+        "name": "Schema's vernieuwen"
+      },
+      "refresh_zone_schedule": {
+        "name": "Schema vernieuwen"
+      }
+    }
+  },
+  "services": {
+    "get_schedule": {
+      "name": "Schema ophalen",
+      "description": "Geef het weekschema van één zone terug.",
+      "fields": {
+        "zone_id": {
+          "name": "Zone-ID",
+          "description": "Evohome zone-ID of zonenaam."
+        },
+        "zone_ids": {
+          "name": "Zone-ID's",
+          "description": "Niet gebruikt door get_schedule; kies één zone."
+        }
+      }
+    },
+    "set_schedule": {
+      "name": "Schema instellen",
+      "description": "Valideer en vervang het volledige weekschema van een zone.",
+      "fields": {
+        "zone_id": {
+          "name": "Zone-ID",
+          "description": "Evohome zone-ID of zonenaam."
+        },
+        "zone_ids": {
+          "name": "Zone-ID's",
+          "description": "Pas hetzelfde weekschema toe op meerdere zones."
+        },
+        "schedule": {
+          "name": "Schema",
+          "description": "Weekschema als dailySchedules of een lijst dagen. camelCase en snake_case worden geaccepteerd."
+        }
+      }
+    },
+    "apply_day_schedule": {
+      "name": "Dagschema toepassen",
+      "description": "Haal het huidige schema op, vervang schakelpunten voor de gekozen dagen en sla op. Andere dagen blijven ongewijzigd.",
+      "fields": {
+        "zone_id": {
+          "name": "Zone-ID",
+          "description": "Evohome zone-ID of zonenaam."
+        },
+        "zone_ids": {
+          "name": "Zone-ID's",
+          "description": "Pas het dagschema toe op meerdere zones."
+        },
+        "days": {
+          "name": "Dagen",
+          "description": "Dagnamen (Monday) of indexen (0=maandag)."
+        },
+        "switchpoints": {
+          "name": "Schakelpunten",
+          "description": "Schakelpunten voor de gekozen dagen."
+        }
+      }
+    },
+    "copy_zone_schedule": {
+      "name": "Zoneschema kopiëren",
+      "description": "Kopieer het weekschema van één zone naar één of meer andere zones.",
+      "fields": {
+        "source_zone_id": {
+          "name": "Bronzone",
+          "description": "Zone-ID of naam van de bron."
+        },
+        "target_zone_ids": {
+          "name": "Doelzones",
+          "description": "Zone-ID's of namen van de doelen."
+        }
+      }
+    },
+    "export_schedules": {
+      "name": "Schema's exporteren",
+      "description": "Geef alle zoneschema's terug als JSON voor een back-up."
+    },
+    "import_schedules": {
+      "name": "Schema's importeren",
+      "description": "Zet eerder geëxporteerde schema's terug, gekoppeld op zone-ID of naam.",
+      "fields": {
+        "schedules": {
+          "name": "Schema's",
+          "description": "De lijst schema's van export_schedules."
+        },
+        "match_by": {
+          "name": "Koppelen op",
+          "description": "Koppel geïmporteerde schema's op id (standaard) of naam."
+        }
+      }
+    },
+    "refresh_schedules": {
+      "name": "Schema's vernieuwen",
+      "description": "Haal alle zoneschema's direct op bij Total Connect Comfort."
+    }
+  }
+}

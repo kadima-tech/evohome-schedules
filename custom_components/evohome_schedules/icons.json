@@ -1,0 +1,43 @@
+{
+  "entity": {
+    "sensor": {
+      "zone_schedule": {
+        "default": "mdi:calendar-clock"
+      },
+      "schedule_hub": {
+        "default": "mdi:calendar-multiple"
+      }
+    },
+    "button": {
+      "refresh_schedules": {
+        "default": "mdi:refresh"
+      },
+      "refresh_zone_schedule": {
+        "default": "mdi:calendar-refresh"
+      }
+    }
+  },
+  "services": {
+    "get_schedule": {
+      "service": "mdi:calendar-search"
+    },
+    "set_schedule": {
+      "service": "mdi:calendar-edit"
+    },
+    "apply_day_schedule": {
+      "service": "mdi:calendar-today"
+    },
+    "copy_zone_schedule": {
+      "service": "mdi:content-copy"
+    },
+    "export_schedules": {
+      "service": "mdi:export"
+    },
+    "import_schedules": {
+      "service": "mdi:import"
+    },
+    "refresh_schedules": {
+      "service": "mdi:refresh"
+    }
+  }
+}
